@@ -1,0 +1,4 @@
+[submodule "openmohaa"]
+	path = openmohaa
+	url = https://github.com/openmoh/openmohaa.git
+	branch = main
