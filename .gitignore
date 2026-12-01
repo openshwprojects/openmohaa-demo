@@ -1,0 +1,7 @@
+# generated / downloaded (see build_all.bat)
+/build/
+/deps/
+/tools/build/
+/tools/bin/
+*.log
+__pycache__/
