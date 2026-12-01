@@ -45,7 +45,10 @@ jobs:
           else
             version="${VERSION_BASE}.${GITHUB_RUN_NUMBER}"
           fi
-          engine="$(git rev-parse HEAD:openmohaa)"
+          if ! engine="$(git rev-parse --verify -q HEAD:openmohaa)" || [ ! -d openmohaa/code ]; then
+            echo "::error::The openmohaa submodule is missing from this commit (.gitmodules alone is not enough). Locally run: git submodule update --init; git add openmohaa; then commit and push."
+            exit 1
+          fi
           {
             echo "version=$version"
             echo "zip=FreeBase-$version-win64.zip"
