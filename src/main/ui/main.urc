@@ -1,0 +1,163 @@
+// Free Base - main menu (CC0)
+// "main" is the engine's start menu; in single player, ESC during the game
+// pushes it again, so it doubles as the pause menu ("backtogame" is enabled
+// by the client only while a game is running).
+
+menu "main" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+vidmode -1
+virtualres 1
+
+resource
+Label
+{
+	name "background"
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/main_bg"
+}
+
+resource
+Button
+{
+	name "backtogame"
+	rect 44 168 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  RESUME GAME"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+resource
+Button
+{
+	name "newgame"
+	rect 44 202 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  NEW GAME"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "pushmenu missions"
+}
+
+resource
+Button
+{
+	name "practice"
+	rect 44 236 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  QUICK START"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "set g_gametype 0; set sv_maxclients 1; set thereisnomonkey 0; map freebase"
+}
+
+resource
+Button
+{
+	name "options"
+	rect 44 270 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  OPTIONS"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "pushmenu options"
+}
+
+resource
+Button
+{
+	name "controls"
+	rect 44 304 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  CONTROLS"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "pushmenu controls"
+}
+
+resource
+Button
+{
+	name "credits"
+	rect 44 338 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  CREDITS"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "pushmenu credits"
+}
+
+resource
+Button
+{
+	name "quit"
+	rect 44 388 240 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  QUIT"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "quit"
+}
+
+resource
+Label
+{
+	name "hint"
+	rect 44 446 560 20
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-12
+	textalign left
+	title "OpenMoHAA Free Base - all content generated or CC0/OFL licensed"
+}
+
+end.

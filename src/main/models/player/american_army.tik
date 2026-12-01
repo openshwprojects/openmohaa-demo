@@ -1,0 +1,55 @@
+TIKI
+// Free Base soldier (CC0).  The file name is the engine's hard-coded default
+// player model (g_playermodel / dm_playermodel fallback); the content is new.
+
+setup
+{
+	scale 1.0
+	path models/player/freesoldier
+	skelmodel soldier.skd
+	surface body shader models/player/freesoldier/allied
+	surface legs shader models/player/freesoldier/allied
+	surface head shader models/player/freesoldier/allied
+	surface gear shader models/player/freesoldier/allied
+	ischaracter
+}
+
+init
+{
+	server
+	{
+	}
+}
+
+animations
+{
+	idle          stand_idle.skc
+	stand_idle    stand_idle.skc
+	crouch_idle   crouch_idle.skc
+	walk_forward  walk_forward.skc autosteps_walk
+	walk_backward walk_backward.skc autosteps_walk
+	run_forward   run_forward.skc autosteps_run
+	run_backward  run_backward.skc autosteps_run
+	strafe_left   strafe_left.skc autosteps_run
+	strafe_right  strafe_right.skc autosteps_run
+	crouch_walk   crouch_walk.skc autosteps_walk
+	jump          jump.skc
+	fall          fall.skc
+	land          land.skc
+	{
+		client
+		{
+			entry sound snd_landing
+		}
+	}
+	death         death.skc
+
+	// torso (upper body only)
+	unarmed_idle  unarmed_idle.skc
+	pistol_idle   pistol_idle.skc
+	pistol_fire   pistol_fire.skc
+	pistol_raise  pistol_raise.skc
+	pistol_lower  pistol_lower.skc
+	pistol_reload pistol_reload.skc
+	pose_ready    pose_ready.skc
+}

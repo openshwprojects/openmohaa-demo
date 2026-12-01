@@ -1,0 +1,38 @@
+// Free Base - credits / licenses (CC0)
+
+menu "credits" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+vidmode -1
+virtualres 1
+
+resource
+Label
+{
+	name "background"
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "legal"
+}
+
+resource
+Button
+{
+	name "back"
+	rect 220 420 200 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "BACK"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+end.

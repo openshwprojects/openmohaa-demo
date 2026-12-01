@@ -1,0 +1,25 @@
+// Free Base - lens flare definitions (CC0)
+// begin <name> ... end.  "flare <size> <where> <shader> [alpha]": size is a
+// fraction of the screen, where = 0 at the light, 1 at the screen centre.
+// "sun" is used when the map's worldspawn has sundirection/suncolor.
+
+begin sun
+	dot_min 0.8
+	fullscale 0.6
+	fullfade 0.3
+	flare 0.22 0.0  textures/sprites/sunglow   0.8
+	flare 0.03 0.45 textures/sprites/flaredisc 0.35
+	flare 0.06 0.8  textures/sprites/flarering 0.18
+	flare 0.02 1.25 textures/sprites/flaredisc 0.30
+	flare 0.09 1.6  textures/sprites/flarering 0.12
+end
+
+begin entity
+	dot_min 0.9
+	flare 0.08 0.0 flare 0.5
+end
+
+begin dlight
+	dot_min 0.9
+	flare 0.06 0.0 textures/sprites/corona 0.5
+end

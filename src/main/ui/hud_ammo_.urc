@@ -1,0 +1,80 @@
+// Free Base - ammo HUD (CC0)
+// The client shows "hud_ammo_<weapon name>" and falls back to "hud_ammo_".
+// playerstat 6 = STAT_CLIPAMMO, 4 = STAT_AMMO (reserve)
+
+menu "hud_ammo_" 200 64 NONE 0
+bgcolor 0 0 0 0
+borderstyle NONE
+fullscreen 0
+virtualres 1
+scalecvar ui_freehudscale
+align right bottom
+
+resource
+Label
+{
+	name "ammo_bg"
+	rect 0 10 200 46
+	scalecvar ui_freehudscale
+	fgcolor 1 1 1 0.85
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/hud/ammo_bg"
+}
+
+resource
+Label
+{
+	name "ammo_label"
+	rect 10 14 60 20
+	scalecvar ui_freehudscale
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "AMMO"
+}
+
+resource
+Label
+{
+	name "ammo_clip"
+	rect 60 14 60 36
+	scalecvar ui_freehudscale
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign right
+	playerstat 6
+}
+
+resource
+Label
+{
+	name "ammo_sep"
+	rect 122 14 14 36
+	scalecvar ui_freehudscale
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "/"
+}
+
+resource
+Label
+{
+	name "ammo_total"
+	rect 138 14 56 36
+	scalecvar ui_freehudscale
+	fgcolor 0.75 0.72 0.64 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	playerstat 4
+}
+
+end.

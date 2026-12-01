@@ -1,0 +1,105 @@
+TIKI
+// Free Base "Service Pistol" (CC0) - a generic semi-automatic sidearm.
+// Firing: Weapon::Fire plays "fire"; its "shoot" frame command spawns the bullet.
+// Reload: Weapon::StartReloading plays "reload"; "clip_fill" moves ammo into the clip.
+
+setup
+{
+	scale 1.0
+	path models/weapons/service_pistol
+	skelmodel service_pistol.skd
+	surface pistol shader models/weapons/service_pistol/skin
+}
+
+init
+{
+	server
+	{
+		classname Weapon
+		weapontype pistol
+		name "Service Pistol"
+		rank 10 10
+		firetype bullet
+		ammotype "pistol"
+		clipsize 8
+		ammorequired 1
+		startammo 8
+		dmstartammo 8
+		semiauto
+		firedelay 0.16
+		dmfiredelay 0.16
+		bulletdamage 34
+		dmbulletdamage 34
+		bulletrange 6000
+		dmbulletrange 6000
+		bulletspread 8 8 60 60
+		dmbulletspread 8 8 60 60
+		bulletcount 1
+		bulletknockback 40
+		meansofdeath bullet
+		crosshair 1
+		dmcrosshair 1
+		movementspeed 1.0
+		dmmovementspeed 1.0
+		viewkick -1.2 -0.6 -0.3 0.3
+		makenoise
+		mainattachtotag "tag_weapon_right"
+		noammosound snd_pistol_dryfire
+		pickupsound snd_pickup_weapon
+	}
+}
+
+animations
+{
+	idle    idle.skc
+	fire    fire.skc
+	{
+		server
+		{
+			entry shoot
+		}
+		client
+		{
+			entry sound snd_pistol_fire
+			entry tagdlight tag_barrel 1.0 0.75 0.4 220 0.08
+			entry tagspawn tag_barrel
+			(
+				model textures/sprites/muzzleflash.spr
+				life 0.06
+				scale 0.35
+				alpha 1.0
+				randomroll
+			)
+			entry tagspawn tag_barrel
+			(
+				model textures/sprites/smokepuff.spr
+				count 2
+				life 0.7
+				scale 0.35
+				scalerate 1.5
+				fade
+				velocity 6
+				randvel crandom 4 crandom 4 range 6 10
+			)
+		}
+	}
+	reload  reload.skc
+	{
+		server
+		{
+			10 clip_fill
+		}
+		client
+		{
+			entry sound snd_pistol_reload
+		}
+	}
+	raise   raise.skc
+	{
+		client
+		{
+			entry sound snd_pistol_draw
+		}
+	}
+	putaway putaway.skc
+}

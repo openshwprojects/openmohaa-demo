@@ -1,0 +1,13 @@
+# Weekly pull requests that move the openmohaa submodule to the newest engine
+# commit (the Build workflow then compiles and smoke-tests the game with it)
+# and keep the workflow actions current.
+version: 2
+updates:
+  - package-ecosystem: gitsubmodule
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

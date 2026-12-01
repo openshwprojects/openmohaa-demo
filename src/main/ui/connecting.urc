@@ -1,0 +1,44 @@
+// Free Base - shown while connecting to a server (CC0)
+
+menu "connecting" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+virtualres 1
+
+resource
+Label
+{
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/loading"
+}
+
+resource
+Label
+{
+	rect 120 330 400 40
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "CONNECTING..."
+}
+
+resource
+Button
+{
+	rect 220 400 200 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "CANCEL"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	stuffcommand "disconnect"
+}
+
+end.

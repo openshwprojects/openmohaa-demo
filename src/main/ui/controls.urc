@@ -1,0 +1,397 @@
+// Free Base - controls reference (CC0).  Bindings live in default.cfg.
+
+menu "controls" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+vidmode -1
+virtualres 1
+
+resource
+Label
+{
+	name "background"
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/sub_bg"
+}
+
+resource
+Label
+{
+	rect 84 40 520 60
+	fgcolor 0.93 0.89 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font freetitle-48
+	textalign left
+	title "CONTROLS"
+}
+
+resource
+Label
+{
+	rect 84 112 472 288
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/panel"
+}
+
+resource
+Label
+{
+	rect 104 124 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "W A S D"
+}
+
+resource
+Label
+{
+	rect 300 124 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "move"
+}
+
+resource
+Label
+{
+	rect 104 143 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "MOUSE"
+}
+
+resource
+Label
+{
+	rect 300 143 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "look"
+}
+
+resource
+Label
+{
+	rect 104 162 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "SPACE"
+}
+
+resource
+Label
+{
+	rect 300 162 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "jump"
+}
+
+resource
+Label
+{
+	rect 104 181 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "C / CTRL"
+}
+
+resource
+Label
+{
+	rect 300 181 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "crouch"
+}
+
+resource
+Label
+{
+	rect 104 200 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "SHIFT"
+}
+
+resource
+Label
+{
+	rect 300 200 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "walk (hold)"
+}
+
+resource
+Label
+{
+	rect 104 219 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "Q / E"
+}
+
+resource
+Label
+{
+	rect 300 219 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "lean left / right"
+}
+
+resource
+Label
+{
+	rect 104 238 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "F"
+}
+
+resource
+Label
+{
+	rect 300 238 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "use"
+}
+
+resource
+Label
+{
+	rect 104 257 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "LEFT MOUSE"
+}
+
+resource
+Label
+{
+	rect 300 257 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "fire"
+}
+
+resource
+Label
+{
+	rect 104 276 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "R"
+}
+
+resource
+Label
+{
+	rect 300 276 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "reload"
+}
+
+resource
+Label
+{
+	rect 104 295 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "1"
+}
+
+resource
+Label
+{
+	rect 300 295 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "service pistol"
+}
+
+resource
+Label
+{
+	rect 104 314 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "H"
+}
+
+resource
+Label
+{
+	rect 300 314 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "holster"
+}
+
+resource
+Label
+{
+	rect 104 333 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "ESC"
+}
+
+resource
+Label
+{
+	rect 300 333 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "menu / pause"
+}
+
+resource
+Label
+{
+	rect 104 352 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "~"
+}
+
+resource
+Label
+{
+	rect 300 352 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "console"
+}
+
+resource
+Label
+{
+	rect 104 371 190 18
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "F12"
+}
+
+resource
+Label
+{
+	rect 300 371 250 18
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "screenshot"
+}
+
+resource
+Button
+{
+	name "back"
+	rect 84 420 200 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  BACK"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+end.

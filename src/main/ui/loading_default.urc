@@ -1,0 +1,54 @@
+// Free Base - default loading screen (CC0)
+
+menu "loading_default" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+virtualres 1
+
+resource
+Label
+{
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/loading"
+}
+
+resource
+Label
+{
+	rect 120 320 400 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "LOADING..."
+}
+
+resource
+Label
+{
+	name "loadingbar_border"
+	rect 170 360 300 14
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/hud/healthbar_bg"
+}
+
+resource
+Label
+{
+	name "loadingbar"
+	rect 172 362 296 10
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	linkcvar "loadingbar"
+	statbar horizontal 0 1
+	statbar_shader "textures/hud/healthbar"
+}
+
+end.

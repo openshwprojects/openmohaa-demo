@@ -1,0 +1,15 @@
+TIKI
+// Free Base - non-interactive copy of the service pistol for map decoration (CC0)
+
+setup
+{
+	scale 1.0
+	path models/weapons/service_pistol
+	skelmodel service_pistol.skd
+	surface pistol shader models/weapons/service_pistol/skin
+}
+
+animations
+{
+	idle idle.skc
+}

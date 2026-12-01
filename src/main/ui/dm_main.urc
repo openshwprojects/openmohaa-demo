@@ -1,0 +1,79 @@
+// Free Base - in-game menu for multiplayer (pushed by ESC when g_gametype > 0)
+
+menu "dm_main" 640 480 NONE 0
+bgcolor 0 0 0 0.6
+borderstyle NONE
+fullscreen 0
+virtualres 1
+
+resource
+Label
+{
+	rect 220 120 200 220
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/panel"
+}
+
+resource
+Button
+{
+	rect 230 140 180 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "RESUME"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+resource
+Button
+{
+	rect 230 180 180 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "OPTIONS"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "pushmenu options"
+}
+
+resource
+Button
+{
+	rect 230 220 180 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "DISCONNECT"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "disconnect"
+}
+
+resource
+Button
+{
+	rect 230 290 180 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "QUIT"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "quit"
+}
+
+end.

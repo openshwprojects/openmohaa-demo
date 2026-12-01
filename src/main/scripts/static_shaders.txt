@@ -1,0 +1,3 @@
+// Free Base - shaders the renderer precaches at startup (CC0)
+textures/sprites/muzzleflash
+textures/sprites/smokepuff

@@ -1,0 +1,25 @@
+TIKI
+// Free Base - medical kit pickup (CC0).  Heals 25% of max health on touch.
+
+setup
+{
+	scale 1.0
+	path models/items
+	skelmodel health_kit.skd
+	surface medkit shader models/items/skin
+}
+
+init
+{
+	server
+	{
+		classname Health
+		amount 25
+		pickupsound snd_pickup_health
+	}
+}
+
+animations
+{
+	idle health_kit_idle.skc
+}

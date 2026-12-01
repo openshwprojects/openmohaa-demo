@@ -1,0 +1,45 @@
+// Free Base - level script for maps/freebase2.bsp "Outpost" (CC0)
+//
+// Dusk.  A two storey house with stairs, a bunker and a watchtower; a pistol
+// waits upstairs.  Climbing the watchtower ends the demo.
+
+main:
+	level waittill prespawn
+	thread ambience
+	level waittill spawn
+	thread sentries
+	if ($player != NULL)
+	{
+		thread equip_on_pickup
+	}
+	iprintlnbold "Outpost: find the pistol in the house, then climb the watchtower."
+end
+
+equip_on_pickup:
+	while ($player.inventory.size < 1)
+		wait 0.2
+	wait 0.3
+	$player useweaponclass pistol
+end
+
+sentries:
+	$sentry_bunker anim pose_ready
+	$sentry_tower anim stand_idle
+	$buddy anim stand_idle
+	local.gun = spawn script_model model "models/weapons/service_pistol_prop.tik"
+	local.gun attach $sentry_bunker "tag_weapon_right" 1
+end
+
+tower_reached:
+	if (level.tower_done == 1)
+		end
+	level.tower_done = 1
+	iprintlnbold "Watchtower reached - thanks for playing Free Base!"
+	wait 4
+	iprintlnbold "Press ESC for the menu."
+end
+
+ambience:
+	local.amb = spawn script_origin origin "0 0 200"
+	local.amb loopsound snd_ambience_dusk
+end

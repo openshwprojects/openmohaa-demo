@@ -1,0 +1,176 @@
+// Free Base - mission select (CC0)
+// NEW GAME opens this list.  "map" starts a normal game; free roam uses
+// "devmap" plus "thereisnomonkey 1", which the game module requires before it
+// accepts cheat commands (Listener::ProcessEvent / EV_CHEAT).
+
+menu "missions" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+vidmode -1
+virtualres 1
+
+resource
+Label
+{
+	name "background"
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/sub_bg"
+}
+
+resource
+Label
+{
+	name "title"
+	rect 84 40 520 60
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font freetitle-48
+	textalign left
+	title "MISSIONS"
+}
+
+resource
+Label
+{
+	name "panel"
+	rect 84 112 472 288
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/panel"
+}
+
+resource
+Button
+{
+	name "m1"
+	rect 104 128 260 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  1  TRAINING YARD"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "set g_gametype 0; set sv_maxclients 1; set thereisnomonkey 0; map freebase"
+}
+
+resource
+Label
+{
+	name "m1_info"
+	rect 116 160 420 20
+	fgcolor 0.88 0.84 0.74 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-12
+	textalign left
+	title "Sunny yard. Take the pistol, exit via the north gate."
+}
+
+resource
+Button
+{
+	name "m2"
+	rect 104 196 260 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  2  OUTPOST"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "set g_gametype 0; set sv_maxclients 1; set thereisnomonkey 0; map freebase2"
+}
+
+resource
+Label
+{
+	name "m2_info"
+	rect 116 228 420 20
+	fgcolor 0.88 0.84 0.74 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-12
+	textalign left
+	title "Dusk. House, bunker and a watchtower to climb."
+}
+
+resource
+Button
+{
+	name "free1"
+	rect 104 272 210 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  FREE ROAM 1"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "set g_gametype 0; set sv_maxclients 1; set thereisnomonkey 1; devmap freebase"
+}
+
+resource
+Button
+{
+	name "free2"
+	rect 330 272 210 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  FREE ROAM 2"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "set g_gametype 0; set sv_maxclients 1; set thereisnomonkey 1; devmap freebase2"
+}
+
+resource
+Label
+{
+	name "free_info"
+	rect 116 304 420 20
+	fgcolor 0.88 0.84 0.74 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-12
+	textalign left
+	title "Free roam: cheats on (god, noclip, give all)."
+}
+
+resource
+Button
+{
+	name "back"
+	rect 220 420 200 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	title "BACK"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+end.

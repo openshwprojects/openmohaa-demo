@@ -1,0 +1,255 @@
+// Free Base - options menu (CC0)
+
+menu "options" 640 480 NONE 0
+bgcolor 0 0 0 1
+borderstyle NONE
+fullscreen 1
+vidmode -1
+virtualres 1
+
+resource
+Label
+{
+	name "background"
+	rect 0 0 640 480
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/sub_bg"
+}
+
+resource
+Label
+{
+	name "title"
+	rect 84 40 520 60
+	fgcolor 0.93 0.89 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font freetitle-48
+	textalign left
+	title "OPTIONS"
+}
+
+resource
+Label
+{
+	name "panel"
+	rect 84 112 472 288
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/menu/panel"
+}
+
+// ---- mouse sensitivity
+resource
+Label
+{
+	rect 100 128 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "MOUSE SPEED"
+}
+resource
+Slider
+{
+	name "sensitivity"
+	rect 320 128 220 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0.35
+	borderstyle NONE
+	linkcvar "sensitivity"
+	setrange 1 20
+	slidertype float
+	stepsize 0.5
+}
+
+// ---- volume
+resource
+Label
+{
+	rect 100 164 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "VOLUME"
+}
+resource
+Slider
+{
+	name "volume"
+	rect 320 164 220 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0.35
+	borderstyle NONE
+	linkcvar "s_volume"
+	setrange 0 1
+	slidertype float
+	stepsize 0.05
+}
+
+// ---- field of view
+resource
+Label
+{
+	rect 100 200 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "FIELD OF VIEW"
+}
+resource
+Slider
+{
+	name "fov"
+	rect 320 200 220 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0.35
+	borderstyle NONE
+	linkcvar "cg_fov"
+	setrange 60 110
+	slidertype integer
+	stepsize 5
+}
+
+// ---- brightness
+resource
+Label
+{
+	rect 100 236 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "BRIGHTNESS"
+}
+resource
+Slider
+{
+	name "gamma"
+	rect 320 236 220 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0.35
+	borderstyle NONE
+	linkcvar "r_gamma"
+	setrange 0.5 2.0
+	slidertype float
+	stepsize 0.1
+}
+
+// ---- toggles
+resource
+Label
+{
+	rect 100 276 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "ALWAYS RUN"
+}
+resource
+CheckBox
+{
+	name "alwaysrun"
+	rect 320 276 24 24
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	linkcvar "cl_run"
+	checked_shader "textures/menu/checkbox_on"
+	unchecked_shader "textures/menu/checkbox_off"
+}
+
+resource
+Label
+{
+	rect 100 308 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "CROSSHAIR"
+}
+resource
+CheckBox
+{
+	name "crosshair"
+	rect 320 308 24 24
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	linkcvar "ui_crosshair"
+	checked_shader "textures/menu/checkbox_on"
+	unchecked_shader "textures/menu/checkbox_off"
+}
+
+resource
+Label
+{
+	rect 100 340 200 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "FULLSCREEN"
+}
+resource
+CheckBox
+{
+	name "fullscreen"
+	rect 320 340 24 24
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	linkcvar "r_fullscreen"
+	checked_shader "textures/menu/checkbox_on"
+	unchecked_shader "textures/menu/checkbox_off"
+}
+resource
+Button
+{
+	name "applyvideo"
+	rect 380 340 160 24
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	title "APPLY (vid_restart)"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	clicksound "sound/menu/apply.wav"
+	stuffcommand "vid_restart"
+}
+
+resource
+Button
+{
+	name "back"
+	rect 84 420 200 30
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	title "  BACK"
+	shader "textures/menu/button"
+	hovershader "textures/menu/button_hover"
+	hoversound "sound/menu/hover.wav"
+	clicksound "sound/menu/click.wav"
+	stuffcommand "popmenu 0"
+}
+
+end.

@@ -1,0 +1,27 @@
+TIKI
+// Free Base - pistol ammunition pickup (CC0).  Touch to collect 16 rounds.
+// AmmoEntity: "name" is the ammo type the weapons use ("ammotype pistol").
+
+setup
+{
+	scale 1.0
+	path models/items
+	skelmodel pistol_ammo.skd
+	surface ammo shader models/items/skin
+}
+
+init
+{
+	server
+	{
+		classname AmmoEntity
+		name "pistol"
+		amount 16
+		pickupsound snd_pickup_ammo
+	}
+}
+
+animations
+{
+	idle pistol_ammo_idle.skc
+}

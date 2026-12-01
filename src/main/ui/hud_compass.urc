@@ -1,0 +1,29 @@
+// Free Base - compass HUD (CC0)
+// A Label with "statbar compass" draws statbar_shader as a needle pointing to
+// the map's north (STAT_COMPASSNORTH = playerstat 16, set from worldspawn
+// "northyaw"); the widget shader is the static dial.
+
+menu "hud_compass" 120 120 NONE 0
+bgcolor 0 0 0 0
+borderstyle NONE
+fullscreen 0
+virtualres 1
+scalecvar ui_freehudscale
+align right top
+
+resource
+Label
+{
+	name "compass"
+	rect 8 8 100 100
+	scalecvar ui_freehudscale
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/hud/compass"
+	playerstat 16
+	statbar compass 0 1
+	statbar_shader "textures/hud/compass_needle"
+}
+
+end.

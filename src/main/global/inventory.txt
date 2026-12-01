@@ -1,0 +1,7 @@
+// Free Base - client inventory layout (CC0)
+// Required by the client UI at startup (ui_inventoryfile). The weapon
+// selection bar is not used by Free Base, so only the basic layout is set.
+inv_width 64
+inv_height 64
+inv_align right
+inv_cascade left

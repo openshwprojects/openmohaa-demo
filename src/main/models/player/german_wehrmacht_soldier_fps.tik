@@ -1,0 +1,21 @@
+TIKI
+// Free Base first person arms, grey uniform variant (CC0).
+
+setup
+{
+	scale 1.0
+	path models/player/freesoldier
+	skelmodel fps_arms.skd
+	surface arms shader models/player/freesoldier/axis
+}
+
+animations
+{
+	idle            fps_idle.skc
+	unarmed_idle    fps_unarmed_idle.skc
+	colt45_idle     fps_colt45_idle.skc
+	colt45_fire     fps_colt45_fire.skc crossblend 0.05
+	colt45_reload   fps_colt45_reload.skc
+	colt45_pullout  fps_colt45_pullout.skc
+	colt45_putaway  fps_colt45_putaway.skc
+}

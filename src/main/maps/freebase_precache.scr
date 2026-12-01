@@ -1,0 +1,10 @@
+// Free Base - precache list for maps/freebase.bsp (CC0)
+cache models/player/american_army.tik
+cache models/player/american_army_fps.tik
+cache models/player/german_wehrmacht_soldier.tik
+cache models/weapons/service_pistol.tik
+cache models/weapons/service_pistol_prop.tik
+cache models/items/pistol_ammo.tik
+cache models/items/health_kit.tik
+cache textures/sprites/muzzleflash.spr
+cache textures/sprites/smokepuff.spr

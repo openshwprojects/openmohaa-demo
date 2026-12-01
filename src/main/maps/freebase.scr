@@ -1,0 +1,39 @@
+// Free Base - level script for maps/freebase.bsp (CC0)
+//
+// The player starts unarmed in front of a table with the service pistol and
+// a box of rounds.  Walking over the pistol picks it up (Weapon::PickupWeapon);
+// this script then draws it, because the engine does not switch weapons on
+// pickup by itself.  The gate in the north wall leads to "freebase2".
+
+main:
+	level waittill prespawn
+	thread ambience
+	level waittill spawn
+	thread mannequins
+	if ($player != NULL)
+	{
+		thread equip_on_pickup
+	}
+	iprintlnbold "Free Base: pick up the pistol on the table."
+end
+
+equip_on_pickup:
+	while ($player.inventory.size < 1)
+		wait 0.2
+	wait 0.3
+	$player useweaponclass pistol
+	iprintlnbold "LMB fire - R reload - H holster.  Exit gate: north wall."
+end
+
+mannequins:
+	$mannequin_idle anim stand_idle
+	$mannequin_ready anim pose_ready
+	$mannequin_run anim run_forward
+	local.gun = spawn script_model model "models/weapons/service_pistol_prop.tik"
+	local.gun attach $mannequin_ready "tag_weapon_right" 1
+end
+
+ambience:
+	local.amb = spawn script_origin origin "0 0 160"
+	local.amb loopsound snd_ambience_wind
+end

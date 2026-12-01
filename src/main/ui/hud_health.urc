@@ -1,0 +1,69 @@
+// Free Base - health HUD (CC0).  Shown by the client while in game.
+// playerstat 0 = STAT_HEALTH, 1 = STAT_MAXHEALTH (code/fgame/bg_public.h)
+// The container is anchored to the bottom-left corner and scaled uniformly
+// (scalecvar), children are laid out inside it.
+
+menu "hud_health" 300 52 NONE 0
+bgcolor 0 0 0 0
+borderstyle NONE
+fullscreen 0
+virtualres 1
+scalecvar ui_freehudscale
+align left bottom
+
+resource
+Label
+{
+	name "health_bg"
+	rect 18 22 170 18
+	scalecvar ui_freehudscale
+	fgcolor 1 1 1 0.9
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	shader "textures/hud/healthbar_bg"
+}
+
+resource
+Label
+{
+	name "health_bar"
+	rect 20 24 166 14
+	scalecvar ui_freehudscale
+	fgcolor 1 1 1 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	playerstat 0
+	maxplayerstat 1
+	statbar horizontal 0 100
+	statbar_shader "textures/hud/healthbar"
+}
+
+resource
+Label
+{
+	name "health_label"
+	rect 18 2 120 20
+	scalecvar ui_freehudscale
+	fgcolor 0.85 0.66 0.29 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font verdana-14
+	textalign left
+	title "HEALTH"
+}
+
+resource
+Label
+{
+	name "health_text"
+	rect 196 16 80 30
+	scalecvar ui_freehudscale
+	fgcolor 0.95 0.9 0.78 1
+	bgcolor 0 0 0 0
+	borderstyle NONE
+	font facfont-20
+	textalign left
+	playerstat 0
+}
+
+end.
